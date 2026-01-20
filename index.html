@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario de Actividades - Iglesia Eben-Ezer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .logo-placeholder {
+            width: 70px;
+            height: 70px;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #ffffff 0%, #e6f2ff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .logo-placeholder i {
+            font-size: 2rem;
+            color: #2a5298;
+        }
+        
+        .logo-text {
+            font-size: 1rem;
+            text-align: center;
+            line-height: 1.2;
+            font-weight: bold;
+            color: #1e3c72;
+            padding: 5px;
+        }
+        
+        .header-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        h1 {
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+        
+        h1 i {
+            font-size: 1.8rem;
+        }
+        
+        .church-name {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+        
+        /* MODAL DE LOGIN */
+        #auth-modal {
+            display: flex;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            color: #2a5298;
+            margin-bottom: 0.5rem;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #718096;
+            border-bottom: 3px solid transparent;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .auth-tab:hover {
+            color: #2a5298;
+        }
+        
+        .auth-tab.active {
+            color: #2a5298;
+            border-bottom-color: #2a5298;
+        }
+        
+        .auth-content {
+            display: none;
+        }
+        
+        .auth-content.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: #2a5298;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e3c72;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #cbd5e0;
+        }
+        
+        .error-message {
+            color: #e53e3e;
+            background-color: #fed7d7;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+        
+        .demo-credentials {
+            background-color: #f0f9ff;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #2c5282;
+            border-left: 4px solid #2a5298;
+        }
+        
+        .demo-credentials p {
+            margin: 5px 0;
+        }
+        
+        /* APLICACIÓN PRINCIPAL */
+        #app-container {
+            display: none; /* Inicialmente oculto */
+        }
+        
+        .app-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 15px;
+        }
+        
+        @media (max-width: 1024px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .user-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #2a5298;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .permission-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        .viewer {
+            background-color: #e8f4fd;
+            color: #0d8bf2;
+        }
+        
+        .editor {
+            background-color: #e8f8ef;
+            color: #10b981;
+        }
+        
+        .admin {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        
+        .month-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+        
+        .month-year {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2d3748;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .nav-btn {
+            background-color: #edf2f7;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background-color: #e2e8f0;
+            transform: scale(1.1);
+        }
+        
+        .calendar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            text-align: center;
+            font-weight: bold;
+            color: #4a5568;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        
+        .day {
+            min-height: 100px;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            transition: all 0.2s;
+        }
+        
+        .day:hover {
+            background-color: #f1f5f9;
+            transform: translateY(-2px);
+        }
+        
+        .day-number {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        
+        .today {
+            background-color: #ebf8ff;
+            border-color: #90cdf4;
+        }
+        
+        .today .day-number {
+            color: #2b6cb0;
+        }
+        
+        .event {
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .event:hover {
+            opacity: 0.9;
+        }
+        
+        .add-event-btn {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background-color: #e2e8f0;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .day:hover .add-event-btn {
+            opacity: 1;
+        }
+        
+        .add-event-btn:hover {
+            background-color: #cbd5e0;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #38a169;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .empty-day {
+            color: #a0aec0;
+            font-style: italic;
+            font-size: 0.8rem;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        /* GRUPOS */
+        .groups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 8px;
+            margin-top: 1rem;
+        }
+        
+        .group-item {
+            padding: 8px;
+            border-radius: 6px;
+            color: white;
+            font-size: 0.8rem;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        /* Modal de evento */
+        .event-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .event-modal-content {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-danger {
+            background-color: #e53e3e;
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c53030;
+        }
+        
+        .btn-success {
+            background-color: #38a169;
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #2f855a;
+        }
+        
+        /* Panel Admin */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .admin-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2a5298;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            margin: 8px 0;
+            background: #f8fafc;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .permission-select {
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e0;
+            background-color: white;
+        }
+        
+        /* Indicadores */
+        .read-only .add-event-btn {
+            display: none !important;
+        }
+        
+        .empty {
+            background-color: transparent;
+            border: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .admin-content {
+                padding: 1rem;
+            }
+            
+            .stat-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- MODAL DE LOGIN -->
+    <div id="auth-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-church"></i> Iglesia Eben-Ezer</h2>
+                <p>Calendario de Actividades</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" data-tab="register">Registrarse</button>
+            </div>
+            
+            <!-- FORMULARIO LOGIN -->
+            <div id="login-content" class="auth-content active">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico</label>
+                        <input type="email" id="login-email" required placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                        </button>
+                    </div>
+                    
+                    <div id="login-error" class="error-message"></div>
+                </form>
+                
+                <div class="demo-credentials">
+                    <p><strong>Credenciales de demostración:</strong></p>
+                    <p>Email: <strong>admin@eben-ezer.com</strong></p>
+                    <p>Contraseña: <strong>Admin123</strong></p>
+                </div>
+            </div>
+            
+            <!-- FORMULARIO REGISTRO -->
+            <div id="register-content" class="auth-content">
+                <form id="register-form">
+                    <div class="form-group">
+                        <label for="register-name">Nombre Completo</label>
+                        <input type="text" id="register-name" required placeholder="Juan Pérez">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Correo Electrónico</label>
+                        <input type="email" id="register-email" required placeholder="tu@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Contraseña</label>
+                        <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-confirm">Confirmar Contraseña</label>
+                        <input type="password" id="register-confirm" required placeholder="Repite la contraseña">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">
+                            <i class="fas fa-user-plus"></i> Crear Cuenta
+                        </button>
+                    </div>
+                    
+                    <div id="register-error" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="app-container">
+        <div class="container">
+            <header>
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="header-text">
+                        <h1><i class="fas fa-calendar-alt"></i> Calendario de Actividades</h1>
+                        <div class="church-name">Iglesia Evangélica Bautista Eben-Ezer</div>
+                        <p class="subtitle">Bienvenido, <span id="user-greeting">Usuario</span></p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px; align-items: center;">
+                    <button id="admin-btn" class="btn btn-primary" style="display: none;">
+                        <i class="fas fa-cog"></i> Administrar
+                    </button>
+                    <button id="logout-btn" class="btn btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </header>
+            
+            <div class="app-container">
+                <!-- BARRA LATERAL -->
+                <aside class="sidebar">
+                    <div class="user-section">
+                        <h2><i class="fas fa-users"></i> Información del Usuario</h2>
+                        <div class="user-info">
+                            <div class="avatar" id="current-user-avatar">AD</div>
+                            <div>
+                                <h3 id="current-user-name">Administrador</h3>
+                                <span class="permission-badge admin" id="current-user-role">Administrador</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem;">
+                            <h3><i class="fas fa-layer-group"></i> Grupos</h3>
+                            <div class="groups-grid" id="groups-list">
+                                <!-- Grupos se cargan aquí -->
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8fafc; border-radius: 8px;">
+                            <h3><i class="fas fa-info-circle"></i> Instrucciones</h3>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                                1. Haz clic en el botón <strong>+</strong> de cualquier día para añadir eventos.<br>
+                                2. Pueden haber múltiples eventos el mismo día.<br>
+                                3. Los colores identifican cada grupo.
+                            </p>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- CALENDARIO -->
+                <main class="calendar">
+                    <div class="month-navigation">
+                        <button class="nav-btn" id="prev-month">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="month-year" id="current-month">Enero 2024</div>
+                        <button class="nav-btn" id="next-month">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="weekdays">
+                        <div>Lun</div>
+                        <div>Mar</div>
+                        <div>Mié</div>
+                        <div>Jue</div>
+                        <div>Vie</div>
+                        <div>Sáb</div>
+                        <div>Dom</div>
+                    </div>
+                    
+                    <div class="days" id="calendar-days">
+                        <!-- Los días se generan aquí -->
+                    </div>
+                </main>
+            </div>
+            
+            <footer>
+                <p>Calendario de Actividades - Iglesia Evangélica Bautista Eben-Ezer</p>
+                <p style="margin-top: 5px; font-size: 0.8rem;">
+                    "Porque donde están dos o tres congregados en mi nombre, allí estoy yo en medio de ellos." - Mateo 18:20
+                </p>
+            </footer>
+        </div>
+    </div>
+    
+    <!-- MODAL DE EVENTO -->
+    <div id="event-modal" class="event-modal">
+        <div class="event-modal-content">
+            <h2><i class="fas fa-calendar-plus"></i> <span id="modal-title">Nuevo Evento</span></h2>
+            <form id="event-form">
+                <div class="form-group">
+                    <label for="event-title">Título del Evento</label>
+                    <input type="text" id="event-title" required placeholder="Ej: Reunión de Jóvenes">
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-description">Descripción</label>
+                    <textarea id="event-description" rows="3" placeholder="Detalles del evento..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-group">Grupo</label>
+                    <select id="event-group" required>
+                        <option value="">Seleccionar grupo</option>
+                        <option value="Hombres" style="color:#3182ce">Hombres</option>
+                        <option value="Mujeres" style="color:#e53e3e">Mujeres</option>
+                        <option value="Jóvenes" style="color:#38a169">Jóvenes</option>
+                        <option value="Alabanza" style="color:#d69e2e">Alabanza</option>
+                        <option value="Diáconos" style="color:#805ad5">Diáconos</option>
+                        <option value="Niños" style="color:#ed8936">Niños</option>
+                        <option value="General" style="color:#2a5298">General</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="event-time">Hora</label>
+                    <input type="time" id="event-time" required>
+                </div>
+                
+                <input type="hidden" id="event-date">
+                <input type="hidden" id="event-id">
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-event">Cancelar</button>
+                    <button type="submit" class="btn btn-success" id="save-event">Guardar Evento</button>
+                    <button type="button" class="btn btn-danger" id="delete-event" style="display:none;">Eliminar Evento</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- PANEL DE ADMINISTRACIÓN -->
+    <div id="admin-panel" class="admin-panel">
+        <div class="admin-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2><i class="fas fa-cog"></i> Panel de Administración</h2>
+                <button class="btn btn-secondary" id="close-admin">
+                    <i class="fas fa-times"></i> Cerrar
+                </button>
+            </div>
+            
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-number" id="total-users">0</span>
+                    <span class="stat-label">Usuarios Totales</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="total-events">0</span>
+                    <span class="stat-label">Eventos Programados</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="active-users">0</span>
+                    <span class="stat-label">Usuarios Activos</span>
+                </div>
+            </div>
+            
+            <h3><i class="fas fa-user-shield"></i> Gestión de Usuarios</h3>
+            <div class="admin-users-list" id="users-list">
+                <!-- Lista de usuarios se cargará aquí -->
+            </div>
+            
+            <h3 style="margin-top: 2rem;"><i class="fas fa-key"></i> Configuración de Permisos</h3>
+            <p style="margin: 10px 0; font-size: 0.9rem; color: #718096;">
+                <i class="fas fa-info-circle"></i> Solo los usuarios con rol "Administrador" o "Editor" pueden modificar eventos.
+            </p>
+            
+            <div class="form-actions" style="margin-top: 2rem;">
+                <button class="btn btn-secondary" id="export-data">
+                    <i class="fas fa-download"></i> Exportar Datos
+                </button>
+                <button class="btn btn-primary" id="refresh-admin">
+                    <i class="fas fa-sync-alt"></i> Actualizar
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- NOTIFICACIÓN -->
+    <div id="notification" class="notification"></div>
+    
+    <!-- SCRIPT PRINCIPAL -->
+    <script>
+        // CONFIGURACIÓN
+        let currentUser = null;
+        let authToken = null;
+        let currentDate = new Date();
+        
+        // INICIALIZACIÓN DE BASE DE DATOS LOCAL
+        function initDatabase() {
+            console.log('🗄️ Inicializando base de datos...');
+            
+            // Eventos
+            if (!localStorage.getItem('ebenEzerEvents')) {
+                localStorage.setItem('ebenEzerEvents', JSON.stringify([]));
+                console.log('✅ Eventos inicializados');
+            }
+            
+            // Usuarios
+            if (!localStorage.getItem('ebenEzerUsers')) {
+                const defaultUsers = [
+                    {
+                        id: 1,
+                        name: "Administrador",
+                        email: "admin@eben-ezer.com",
+                        password: "Admin123",
+                        role: "admin",
+                        active: true,
+                        registered: new Date().toISOString()
+                    },
+                    {
+                        id: 2,
+                        name: "Editor Ejemplo",
+                        email: "editor@eben-ezer.com",
+                        password: "Editor123",
+                        role: "editor",
+                        active: true,
+                        registered: new Date().toISOString()
+                    },
+                    {
+                        id: 3,
+                        name: "Lector Ejemplo",
+                        email: "lector@eben-ezer.com",
+                        password: "Lector123",
+                        role: "viewer",
+                        active: true,
+                        registered: new Date().toISOString()
+                    }
+                ];
+                localStorage.setItem('ebenEzerUsers', JSON.stringify(defaultUsers));
+                console.log('✅ Usuarios inicializados');
+            }
+        }
+        
+        // FUNCIONES DE BASE DE DATOS
+        const DB = {
+            getEvents: function() {
+                try {
+                    const data = localStorage.getItem('ebenEzerEvents');
+                    return data ? JSON.parse(data) : [];
+                } catch (e) {
+                    console.error('Error leyendo eventos:', e);
+                    return [];
+                }
+            },
+            
+            saveEvents: function(eventsArray) {
+                localStorage.setItem('ebenEzerEvents', JSON.stringify(eventsArray));
+            },
+            
+            getUsers: function() {
+                try {
+                    const data = localStorage.getItem('ebenEzerUsers');
+                    return data ? JSON.parse(data) : [];
+                } catch (e) {
+                    console.error('Error leyendo usuarios:', e);
+                    return [];
+                }
+            },
+            
+            saveUsers: function(usersArray) {
+                localStorage.setItem('ebenEzerUsers', JSON.stringify(usersArray));
+            },
+            
+            findUserByEmail: function(email) {
+                const users = this.getUsers();
+                return users.find(u => u.email === email);
+            },
+            
+            addUser: function(user) {
+                const users = this.getUsers();
+                const newId = users.length > 0 ? Math.max(...users.map(u => u.id)) + 1 : 1;
+                user.id = newId;
+                user.role = user.role || "viewer";
+                user.active = true;
+                user.registered = new Date().toISOString();
+                users.push(user);
+                this.saveUsers(users);
+                return user;
+            },
+            
+            updateUserRole: function(userId, newRole) {
+                const users = this.getUsers();
+                const userIndex = users.findIndex(u => u.id === userId);
+                if (userIndex !== -1) {
+                    users[userIndex].role = newRole;
+                    this.saveUsers(users);
+                    return true;
+                }
+                return false;
+            }
+        };
+        
+        // INICIALIZACIÓN
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🔧 Iniciando aplicación...');
+            
+            // Inicializar base de datos
+            initDatabase();
+            
+            // Configurar pestañas login/registro
+            setupAuthTabs();
+            
+            // Configurar formularios
+            setupLoginForm();
+            setupRegisterForm();
+            setupEventForm();
+            
+            // Configurar otros eventos
+            setupEventListeners();
+            
+            // Verificar si ya está logueado
+            checkExistingLogin();
+            
+            console.log('✅ Aplicación inicializada');
+        });
+        
+        // CONFIGURAR PESTAÑAS DE AUTH
+        function setupAuthTabs() {
+            const tabs = document.querySelectorAll('.auth-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.dataset.tab;
+                    
+                    // Actualizar pestañas activas
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Mostrar contenido correspondiente
+                    document.querySelectorAll('.auth-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(`${tabName}-content`).classList.add('active');
+                });
+            });
+        }
+        
+        // CONFIGURAR FORMULARIO DE LOGIN
+        function setupLoginForm() {
+            const form = document.getElementById('login-form');
+            if (!form) return;
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                console.log('🔐 Procesando login...');
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Mostrar mensaje de carga
+                showNotification('Verificando credenciales...');
+                
+                // Verificar en la base de datos
+                const user = DB.findUserByEmail(email);
+                
+                if (user && user.password === password && user.active) {
+                    // Guardar datos (sin la contraseña)
+                    const { password: _, ...userWithoutPass } = user;
+                    currentUser = userWithoutPass;
+                    authToken = btoa(email + ':' + Date.now());
+                    
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    localStorage.setItem('authToken', authToken);
+                    
+                    // Mostrar aplicación
+                    showApp();
+                    
+                    // Mostrar mensaje de bienvenida
+                    showNotification(`¡Bienvenido ${currentUser.name}!`);
+                    
+                } else {
+                    showError('login-error', 'Credenciales incorrectas o usuario inactivo');
+                }
+            });
+        }
+        
+        // CONFIGURAR FORMULARIO DE REGISTRO
+        function setupRegisterForm() {
+            const form = document.getElementById('register-form');
+            if (!form) return;
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('register-name').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirm = document.getElementById('register-confirm').value;
+                
+                // Validaciones
+                if (password !== confirm) {
+                    showError('register-error', 'Las contraseñas no coinciden');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showError('register-error', 'La contraseña debe tener al menos 6 caracteres');
+                    return;
+                }
+                
+                // Verificar si el usuario ya existe
+                const existingUser = DB.findUserByEmail(email);
+                if (existingUser) {
+                    showError('register-error', 'Este email ya está registrado');
+                    return;
+                }
+                
+                // Crear nuevo usuario (por defecto como viewer/lector)
+                const newUser = {
+                    name,
+                    email,
+                    password,
+                    role: 'viewer' // Nuevos usuarios solo pueden ver
+                };
+                
+                DB.addUser(newUser);
+                
+                showNotification('¡Cuenta creada exitosamente! Debes esperar que un administrador te conceda permisos de edición.');
+                
+                // Cambiar a pestaña de login
+                document.querySelector('.auth-tab[data-tab="login"]').click();
+                document.getElementById('login-email').value = email;
+                document.getElementById('login-password').value = '';
+                
+                // Limpiar formulario
+                form.reset();
+            });
+        }
+        
+        // CONFIGURAR FORMULARIO DE EVENTOS
+        function setupEventForm() {
+            const form = document.getElementById('event-form');
+            if (!form) return;
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'editor')) {
+                    showNotification('No tienes permisos para crear eventos');
+                    return;
+                }
+                
+                const title = document.getElementById('event-title').value;
+                const description = document.getElementById('event-description').value;
+                const group = document.getElementById('event-group').value;
+                const time = document.getElementById('event-time').value;
+                const date = document.getElementById('event-date').value;
+                const eventId = document.getElementById('event-id').value;
+                
+                const eventData = {
+                    id: eventId || Date.now(),
+                    title,
+                    description,
+                    group,
+                    time,
+                    date,
+                    createdBy: currentUser.id,
+                    createdAt: new Date().toISOString(),
+                    color: getGroupColor(group)
+                };
+                
+                // Guardar evento
+                const allEvents = DB.getEvents();
+                
+                if (eventId) {
+                    // Actualizar evento existente
+                    const index = allEvents.findIndex(e => e.id == eventId);
+                    if (index !== -1) {
+                        allEvents[index] = { ...allEvents[index], ...eventData };
+                    }
+                } else {
+                    // Nuevo evento
+                    allEvents.push(eventData);
+                }
+                
+                DB.saveEvents(allEvents);
+                
+                // Cerrar modal y actualizar calendario
+                closeEventModal();
+                renderCalendar();
+                
+                showNotification(eventId ? 'Evento actualizado' : 'Evento creado exitosamente');
+            });
+            
+            // Botón cancelar
+            document.getElementById('cancel-event').addEventListener('click', closeEventModal);
+            
+            // Botón eliminar
+            document.getElementById('delete-event').addEventListener('click', function() {
+                if (!currentUser || currentUser.role !== 'admin') {
+                    showNotification('Solo administradores pueden eliminar eventos');
+                    return;
+                }
+                
+                const eventId = document.getElementById('event-id').value;
+                if (eventId && confirm('¿Estás seguro de eliminar este evento?')) {
+                    const allEvents = DB.getEvents();
+                    const filteredEvents = allEvents.filter(e => e.id != eventId);
+                    DB.saveEvents(filteredEvents);
+                    
+                    closeEventModal();
+                    renderCalendar();
+                    showNotification('Evento eliminado');
+                }
+            });
+        }
+        
+        // CONFIGURAR OTROS EVENTOS
+        function setupEventListeners() {
+            // Botón de logout
+            const logoutBtn = document.getElementById('logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function() {
+                    localStorage.clear();
+                    location.reload();
+                });
+            }
+            
+            // Navegación del calendario
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+            
+            if (prevMonthBtn) {
+                prevMonthBtn.addEventListener('click', function() {
+                    currentDate.setMonth(currentDate.getMonth() - 1);
+                    renderCalendar();
+                });
+            }
+            
+            if (nextMonthBtn) {
+                nextMonthBtn.addEventListener('click', function() {
+                    currentDate.setMonth(currentDate.getMonth() + 1);
+                    renderCalendar();
+                });
+            }
+            
+            // Botón de administración
+            const adminBtn = document.getElementById('admin-btn');
+            if (adminBtn) {
+                adminBtn.addEventListener('click', showAdminPanel);
+            }
+            
+            // Cerrar panel admin
+            const closeAdminBtn = document.getElementById('close-admin');
+            if (closeAdminBtn) {
+                closeAdminBtn.addEventListener('click', function() {
+                    document.getElementById('admin-panel').style.display = 'none';
+                });
+            }
+            
+            // Actualizar panel admin
+            const refreshBtn = document.getElementById('refresh-admin');
+            if (refreshBtn) {
+                refreshBtn.addEventListener('click', loadAdminData);
+            }
+            
+            // Exportar datos
+            const exportBtn = document.getElementById('export-data');
+            if (exportBtn) {
+                exportBtn.addEventListener('click', exportData);
+            }
+            
+            // Clic fuera del modal para cerrar
+            window.addEventListener('click', function(e) {
+                const adminPanel = document.getElementById('admin-panel');
+                if (e.target === adminPanel) {
+                    adminPanel.style.display = 'none';
+                }
+                
+                const eventModal = document.getElementById('event-modal');
+                if (e.target === eventModal) {
+                    closeEventModal();
+                }
+            });
+        }
+        
+        // VERIFICAR LOGIN EXISTENTE
+        function checkExistingLogin() {
+            const savedUser = localStorage.getItem('user');
+            const savedToken = localStorage.getItem('authToken');
+            
+            if (savedUser && savedToken) {
+                try {
+                    currentUser = JSON.parse(savedUser);
+                    authToken = savedToken;
+                    showApp();
+                } catch (error) {
+                    console.error('Error cargando usuario:', error);
+                    showLogin();
+                }
+            } else {
+                showLogin();
+            }
+        }
+        
+        // MOSTRAR PANTALLA DE LOGIN
+        function showLogin() {
+            console.log('🔐 Mostrando pantalla de login');
+            document.getElementById('auth-modal').style.display = 'flex';
+            document.getElementById('app-container').style.display = 'none';
+        }
+        
+        // MOSTRAR APLICACIÓN
+        function showApp() {
+            console.log('🚀 Mostrando aplicación principal');
+            
+            // 1. OCULTAR LOGIN
+            const loginModal = document.getElementById('auth-modal');
+            if (loginModal) {
+                loginModal.style.display = 'none';
+                console.log('✅ Login ocultado');
+            }
+            
+            // 2. MOSTRAR APLICACIÓN
+            const appContainer = document.getElementById('app-container');
+            if (appContainer) {
+                appContainer.style.display = 'block';
+                console.log('✅ Aplicación mostrada');
+            }
+            
+            // 3. ACTUALIZAR INFORMACIÓN DEL USUARIO
+            if (currentUser) {
+                updateUserInfo();
+            }
+            
+            // 4. RENDERIZAR CALENDARIO Y GRUPOS
+            renderCalendar();
+            renderGroups();
+            
+            console.log('✅ App completamente cargada');
+        }
+        
+        // ACTUALIZAR INFORMACIÓN DEL USUARIO
+        function updateUserInfo() {
+            if (!currentUser) return;
+            
+            // Nombre del usuario
+            const userName = currentUser.name || 'Usuario';
+            document.getElementById('user-greeting').textContent = userName;
+            document.getElementById('current-user-name').textContent = userName;
+            
+            // Avatar con iniciales
+            const avatar = document.getElementById('current-user-avatar');
+            if (avatar) {
+                const initials = userName.split(' ')
+                    .map(word => word[0] || '')
+                    .join('')
+                    .toUpperCase()
+                    .substring(0, 2);
+                avatar.textContent = initials || 'US';
+                avatar.style.backgroundColor = getGroupColor('General');
+            }
+            
+            // Rol del usuario
+            const roleElement = document.getElementById('current-user-role');
+            if (roleElement) {
+                let roleText = 'Usuario';
+                let roleClass = 'viewer';
+                
+                if (currentUser.role === 'admin') {
+                    roleText = 'Administrador';
+                    roleClass = 'admin';
+                } else if (currentUser.role === 'editor') {
+                    roleText = 'Editor';
+                    roleClass = 'editor';
+                }
+                
+                roleElement.textContent = roleText;
+                roleElement.className = `permission-badge ${roleClass}`;
+                
+                // Mostrar botón de admin si es administrador
+                const adminBtn = document.getElementById('admin-btn');
+                if (adminBtn) {
+                    adminBtn.style.display = currentUser.role === 'admin' ? 'block' : 'none';
+                }
+            }
+        }
+        
+        // RENDERIZAR CALENDARIO
+        function renderCalendar() {
+            console.log('📅 Renderizando calendario...');
+            
+            // Nombres de los meses
+            const monthNames = [
+                'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+                'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+            ];
+            
+            const currentMonth = currentDate.getMonth();
+            const currentYear = currentDate.getFullYear();
+            
+            // Actualizar mes y año en la interfaz
+            document.getElementById('current-month').textContent = 
+                `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Obtener contenedor de días
+            const daysContainer = document.getElementById('calendar-days');
+            if (!daysContainer) return;
+            
+            // Limpiar contenedor
+            daysContainer.innerHTML = '';
+            
+            // Calcular primer y último día del mes
+            const firstDay = new Date(currentYear, currentMonth, 1);
+            const lastDay = new Date(currentYear, currentMonth + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            
+            // Día de la semana del primer día (0=Domingo, 1=Lunes...)
+            let firstDayWeekday = firstDay.getDay();
+            // Ajustar para que la semana empiece en Lunes
+            firstDayWeekday = firstDayWeekday === 0 ? 6 : firstDayWeekday - 1;
+            
+            // Agregar días vacíos al inicio
+            for (let i = 0; i < firstDayWeekday; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'day empty';
+                daysContainer.appendChild(emptyDay);
+            }
+            
+            // Hoy
+            const today = new Date();
+            const isCurrentMonth = today.getMonth() === currentMonth && today.getFullYear() === currentYear;
+            
+            // Cargar eventos del mes
+            const allEvents = DB.getEvents();
+            const monthEvents = allEvents.filter(event => {
+                const eventDate = new Date(event.date);
+                return eventDate.getMonth() === currentMonth && 
+                       eventDate.getFullYear() === currentYear;
+            });
+            
+            // Agregar días del mes
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+                
+                // Marcar día actual
+                if (isCurrentMonth && day === today.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Número del día
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                dayElement.appendChild(dayNumber);
+                
+                // Contenedor para eventos
+                const eventsContainer = document.createElement('div');
+                eventsContainer.style.marginTop = '5px';
+                
+                // Eventos de este día
+                const dayEvents = monthEvents.filter(event => {
+                    const eventDate = new Date(event.date);
+                    return eventDate.getDate() === day;
+                });
+                
+                if (dayEvents.length > 0) {
+                    // Mostrar máximo 2 eventos completos
+                    const displayEvents = dayEvents.slice(0, 2);
+                    const remaining = dayEvents.length - 2;
+                    
+                    displayEvents.forEach(event => {
+                        const eventElement = document.createElement('div');
+                        eventElement.className = 'event';
+                        eventElement.style.backgroundColor = event.color || getGroupColor(event.group);
+                        eventElement.innerHTML = `
+                            <span style="flex:1; overflow:hidden; text-overflow:ellipsis;">${event.title}</span>
+                            <i class="fas fa-info-circle" title="${event.description || 'Sin descripción'}"></i>
+                        `;
+                        eventElement.addEventListener('click', () => {
+                            openEventModal(day, event);
+                        });
+                        eventsContainer.appendChild(eventElement);
+                    });
+                    
+                    if (remaining > 0) {
+                        const moreElement = document.createElement('div');
+                        moreElement.className = 'event';
+                        moreElement.style.backgroundColor = '#718096';
+                        moreElement.innerHTML = `<span>+${remaining} más</span>`;
+                        moreElement.addEventListener('click', () => {
+                            alert(`${remaining} eventos más este día:\n${dayEvents.slice(2).map(e => `• ${e.title} (${e.group})`).join('\n')}`);
+                        });
+                        eventsContainer.appendChild(moreElement);
+                    }
+                } else {
+                    const emptyMsg = document.createElement('div');
+                    emptyMsg.className = 'empty-day';
+                    emptyMsg.textContent = 'Sin eventos';
+                    eventsContainer.appendChild(emptyMsg);
+                }
+                
+                dayElement.appendChild(eventsContainer);
+                
+                // Botón para agregar evento (solo si tiene permisos)
+                if (currentUser && (currentUser.role === 'admin' || currentUser.role === 'editor')) {
+                    const addButton = document.createElement('button');
+                    addButton.className = 'add-event-btn';
+                    addButton.innerHTML = '<i class="fas fa-plus"></i>';
+                    addButton.title = 'Agregar evento';
+                    addButton.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        openEventModal(day);
+                    });
+                    dayElement.appendChild(addButton);
+                }
+                
+                daysContainer.appendChild(dayElement);
+            }
+            
+            console.log('✅ Calendario renderizado');
+        }
+        
+        // RENDERIZAR GRUPOS
+        function renderGroups() {
+            const groupsList = document.getElementById('groups-list');
+            if (!groupsList) return;
+            
+            const groups = [
+                { name: 'Hombres', color: '#3182ce' },
+                { name: 'Mujeres', color: '#e53e3e' },
+                { name: 'Jóvenes', color: '#38a169' },
+                { name: 'Alabanza', color: '#d69e2e' },
+                { name: 'Diáconos', color: '#805ad5' },
+                { name: 'Niños', color: '#ed8936' },
+                { name: 'General', color: '#2a5298' }
+            ];
+            
+            groupsList.innerHTML = '';
+            
+            groups.forEach(group => {
+                const groupElement = document.createElement('div');
+                groupElement.className = 'group-item';
+                groupElement.style.backgroundColor = group.color;
+                groupElement.textContent = group.name;
+                groupsList.appendChild(groupElement);
+            });
+        }
+        
+        // FUNCIONES DE EVENTOS
+        function openEventModal(date = null, event = null) {
+            const modal = document.getElementById('event-modal');
+            const form = document.getElementById('event-form');
+            const deleteBtn = document.getElementById('delete-event');
+            const modalTitle = document.getElementById('modal-title');
+            
+            if (date) {
+                const year = currentDate.getFullYear();
+                const month = (currentDate.getMonth() + 1).toString().padStart(2, '0');
+                const dayStr = date.toString().padStart(2, '0');
+                document.getElementById('event-date').value = `${year}-${month}-${dayStr}`;
+            }
+            
+            if (event) {
+                // Modo edición
+                modalTitle.textContent = 'Editar Evento';
+                document.getElementById('event-title').value = event.title;
+                document.getElementById('event-description').value = event.description || '';
+                document.getElementById('event-group').value = event.group;
+                document.getElementById('event-time').value = event.time;
+                document.getElementById('event-id').value = event.id;
+                
+                // Mostrar botón eliminar solo para admins
+                deleteBtn.style.display = currentUser.role === 'admin' ? 'block' : 'none';
+            } else {
+                // Modo creación
+                modalTitle.textContent = 'Nuevo Evento';
+                form.reset();
+                document.getElementById('event-id').value = '';
+                deleteBtn.style.display = 'none';
+                // Hora por defecto: 18:00
+                document.getElementById('event-time').value = '18:00';
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeEventModal() {
+            document.getElementById('event-modal').style.display = 'none';
+            document.getElementById('event-form').reset();
+        }
+        
+        // PANEL DE ADMINISTRACIÓN
+        function showAdminPanel() {
+            if (!currentUser || currentUser.role !== 'admin') {
+                showNotification('Solo administradores pueden acceder a esta función');
+                return;
+            }
+            
+            loadAdminData();
+            document.getElementById('admin-panel').style.display = 'flex';
+        }
+        
+        function loadAdminData() {
+            const users = DB.getUsers();
+            const events = DB.getEvents();
+            
+            // Actualizar estadísticas
+            document.getElementById('total-users').textContent = users.length;
+            document.getElementById('total-events').textContent = events.length;
+            document.getElementById('active-users').textContent = users.filter(u => u.active).length;
+            
+            // Lista de usuarios
+            const usersList = document.getElementById('users-list');
+            if (!usersList) return;
+            
+            usersList.innerHTML = '';
+            
+            users.forEach(user => {
+                const userItem = document.createElement('div');
+                userItem.className = 'user-item';
+                userItem.innerHTML = `
+                    <div>
+                        <strong>${user.name}</strong>
+                        <div style="font-size:0.8rem; color:#718096;">${user.email}</div>
+                        <span class="permission-badge ${user.role}" style="font-size:0.7rem;">
+                            ${user.role === 'admin' ? 'Administrador' : 
+                              user.role === 'editor' ? 'Editor' : 'Lector'}
+                        </span>
+                    </div>
+                    <div>
+                        <select class="permission-select" data-user-id="${user.id}" 
+                                ${currentUser.id === user.id ? 'disabled' : ''}>
+                            <option value="viewer" ${user.role === 'viewer' ? 'selected' : ''}>Lector</option>
+                            <option value="editor" ${user.role === 'editor' ? 'selected' : ''}>Editor</option>
+                            <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Administrador</option>
+                        </select>
+                    </div>
+                `;
+                usersList.appendChild(userItem);
+            });
+            
+            // Agregar event listeners a los selects
+            document.querySelectorAll('.permission-select').forEach(select => {
+                select.addEventListener('change', function() {
+                    const userId = this.dataset.userId;
+                    const newRole = this.value;
+                    
+                    if (DB.updateUserRole(parseInt(userId), newRole)) {
+                        showNotification('Permisos actualizados');
+                        // Si el usuario actualizó su propio rol, recargar
+                        if (parseInt(userId) === currentUser.id) {
+                            currentUser.role = newRole;
+                            localStorage.setItem('user', JSON.stringify(currentUser));
+                            updateUserInfo();
+                            renderCalendar(); // Para actualizar botones de edición
+                        }
+                    }
+                });
+            });
+        }
+        
+        // EXPORTAR DATOS
+        function exportData() {
+            const users = DB.getUsers();
+            const events = DB.getEvents();
+            
+            const data = {
+                users: users.map(u => ({ ...u, password: '***' })),
+                events,
+                exportDate: new Date().toISOString(),
+                exportedBy: currentUser.name
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `eben-ezer-backup-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('Datos exportados exitosamente');
+        }
+        
+        // FUNCIONES AUXILIARES
+        function getGroupColor(groupName) {
+            const colors = {
+                'Hombres': '#3182ce',
+                'Mujeres': '#e53e3e',
+                'Jóvenes': '#38a169',
+                'Alabanza': '#d69e2e',
+                'Diáconos': '#805ad5',
+                'Niños': '#ed8936',
+                'General': '#2a5298'
+            };
+            return colors[groupName] || '#718096';
+        }
+        
+        // MOSTRAR NOTIFICACIÓN
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            if (!notification) return;
+            
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+        
+        // MOSTRAR ERROR
+        function showError(elementId, message) {
+            const element = document.getElementById(elementId);
+            if (!element) {
+                alert(message);
+                return;
+            }
+            
+            element.textContent = message;
+            element.style.display = 'block';
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+        
+        // FUNCIONES DEBUG
+        window.forceShowApp = function() {
+            currentUser = {
+                id: 1,
+                name: "Administrador",
+                email: "admin@eben-ezer.com",
+                role: "admin",
+                active: true
+            };
+            authToken = "debug-token";
+            showApp();
+        };
+        
+        window.forceShowLogin = function() {
+            showLogin();
+        };
+    </script>
+</body>
+</html>
